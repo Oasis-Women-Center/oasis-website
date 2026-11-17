@@ -1,0 +1,43 @@
+{
+  "_how_to_edit": "Founding Hope Partners. Each level lists the partners who have joined it, by name. A logo is optional: put the file in /assets/images/partners/ and set logo to its path. Example: { \"name\": \"Smith Family\", \"logo\": \"\" }. While every list is empty, the page shows an invitation instead of names.",
+  "levels": [
+    {
+      "id": "cornerstone",
+      "name": "Cornerstone Partner",
+      "amount": "$1,000",
+      "gets": [
+        "Your logo or name on this page",
+        "A signed thank-you note from our Founder",
+        "A thank-you mention in our monthly newsletter",
+        "Your name on the donor wall, lower level"
+      ],
+      "partners": []
+    },
+    {
+      "id": "hearth",
+      "name": "Hearth Partner",
+      "amount": "$5,000",
+      "gets": [
+        "Your logo or name on this page",
+        "A signed thank-you note from our Founder",
+        "A featured thank-you in our monthly newsletter",
+        "An invitation to the open house",
+        "Your name on the donor wall, middle level"
+      ],
+      "partners": []
+    },
+    {
+      "id": "foundation",
+      "name": "Foundation Partner",
+      "amount": "$10,000",
+      "gets": [
+        "Your logo or name on this page",
+        "A signed thank-you note and dinner with our Founder",
+        "A featured thank-you in our monthly newsletter",
+        "An invitation to the open house",
+        "Your name on the donor wall, top level, in the largest lettering"
+      ],
+      "partners": []
+    }
+  ]
+}

@@ -4,8 +4,10 @@
    (drawing to doorstep), one collapse at the close. Gold means one thing: funded. */
 /* Fonts are served from this site, not from Google. The Google stylesheet blocked first paint (about 0.8 s on a slow phone), and
    it made every visitor's browser contact Google, which is not what a site for women in recovery should do. Latin subset, OFL licensed. */
-@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 300 400; font-display: swap; src: url("/assets/fonts/newsreader-roman.woff2") format("woff2"); }
-@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 300 400; font-display: swap; src: url("/assets/fonts/newsreader-italic.woff2") format("woff2"); }
+@font-face { font-family: "Faustina"; font-style: normal; font-weight: 300; font-display: swap; src: url("/assets/fonts/faustina-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Faustina"; font-style: italic; font-weight: 300; font-display: swap; src: url("/assets/fonts/faustina-300-italic.woff2") format("woff2"); }
+@font-face { font-family: "Faustina"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/faustina-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Faustina"; font-style: italic; font-weight: 400; font-display: swap; src: url("/assets/fonts/faustina-400-italic.woff2") format("woff2"); }
 @font-face { font-family: "Figtree"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/assets/fonts/figtree.woff2") format("woff2"); }
 @font-face { font-family: "Covered By Your Grace"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/covered-by-your-grace.woff2") format("woff2"); }
 
@@ -22,7 +24,7 @@
   --gold-deep: #88580F; /* was #9C6618: 4.16:1 on paper, so every small gold label failed AA. This is 5.2:1 on paper and 4.7:1 on sand */
   --gold-light: #F5C877;
   --rule: rgba(23, 58, 51, .14);
-  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --display: "Faustina", "Iowan Old Style", Georgia, serif;
   --sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --hand: "Covered By Your Grace", "Bradley Hand", "Segoe Print", cursive;
   --gutter: clamp(20px, 4.4vw, 72px);
@@ -474,3 +476,6 @@ figure.note figcaption span { display: block; font-size: 14px; color: var(--mute
   .phase { position: static; opacity: 1; transform: none; margin-bottom: 16px; }
   .build-card { position: relative; left: auto; bottom: auto; margin: 70vh var(--gutter) 40px; }
 }
+
+/* Faustina (headline font, Keisha's pick 2026-11-17): its figures sit close together, and the tight display tracking pinched "$12,500", so prices get normal spacing */
+.ln-amount strong, .facts strong, .strip .strip-amt, .idx .n { letter-spacing: .005em; }

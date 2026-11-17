@@ -34,7 +34,7 @@ used in donation tracking).
 ## Design direction
 
 The Plan: one house shown two ways on a gold line, a pencil drawing (where Oasis is today) and the real home. Paper
-ground, deep pine, and one gold accent that means one thing: funded. Newsreader for headlines, Figtree for text, and a
+ground, deep pine, and one gold accent that means one thing: funded. Faustina for headlines, Figtree for text, and a
 handwriting face for Keisha's own words.
 
 The home page is the page that moves: scrolling turns the drawing into the home. The inner pages rest. Each opens once
@@ -63,7 +63,7 @@ values in templates.
 | `--gold-deep` | `#9C6618` | gold text where contrast matters |
 | `--gold-light` | `#F5C877` | gold on dark bands |
 
-Type: Newsreader (headlines), Figtree (body), Covered By Your Grace (her handwriting). All four files are self-hosted in `src/assets/fonts/` and declared in `src/assets/plan.css`; the pages load nothing from Google Fonts (the Privacy page says so). `src/_includes/layouts/base.njk` still has a Google Fonts link, but no live page uses that layout (only `home.njk` extends it); remove the link before anyone starts using it.
+Type: Faustina (headlines, chosen by Keisha 2026-11-17; 300 and 400, roman and italic, OFL license beside the files), Figtree (body), Covered By Your Grace (her handwriting). All the files are self-hosted in `src/assets/fonts/` and declared in `src/assets/plan.css`; the pages load nothing from Google Fonts (the Privacy page says so). `src/_includes/layouts/base.njk` still has a Google Fonts link, but no live page uses that layout (only `home.njk` extends it); remove the link before anyone starts using it.
 
 ## Logo files
 

@@ -1,0 +1,110 @@
+---
+title: Founding Hope Partners
+layout: layouts/page.njk
+permalink: /founding-hope-partners/
+wide: true
+eyebrow: Give $1,000 or more
+hero_heading: Founding Hope Partners
+hero_accent: Hope
+hero_subtext: Help Oasis Women Center acquire a safe, welcoming home in Denton County where women can transition from addiction recovery into independent living.
+hero_note: your name on the wall
+hero_donate: partners-hero
+hero_image: /assets/images/plan/house-close-2000.webp
+hero_w: 2000
+hero_h: 1116
+hero_alt: A single-story brick home with a covered porch and a green lawn on a bright, clear day.
+hero_pos: 46% 50%
+meta_description: Become a Founding Hope Partner of Oasis Women Center. Three levels, $1,000, $5,000, and $10,000, toward the first transitional home for women in recovery in Denton County.
+---
+{%- set utm = "?utm_source=site&amp;utm_campaign=founding-hope-partners" %}
+
+{# The ladder. Each level's name is set larger than the one before it, the way the donor wall will letter them. #}
+<section class="bd bd-paper" aria-labelledby="levels-h">
+  <div class="bd-in">
+    <div class="sec-center" data-rv>
+      <p class="eyebrow">Three levels</p>
+      <h2 class="title" id="levels-h">Each level is named for <em>a part of a home</em>.</h2>
+      <p class="lede">Founding Hope Partners are the first people and businesses to stand behind the first home. Every level comes with a thank-you that lasts.</p>
+    </div>
+
+    <ol class="tiers">
+      {%- for lv in partners.levels %}
+      <li class="tier tier-{{ loop.index }}" data-rv>
+        <p class="tier-amt">{{ lv.amount }}</p>
+        <div class="tier-head">
+          <h3 class="tier-name">{{ lv.name }}</h3>
+          {% if site.donation_url %}<a class="tier-go" href="{{ site.donation_url }}{{ utm }}&amp;utm_medium=partner-level&amp;utm_content={{ lv.id }}" target="_blank" rel="noopener">Become a {{ lv.name }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>{% endif %}
+        </div>
+        <ul class="tier-gets">
+          {%- for g in lv.gets %}
+          <li>{{ g }}</li>
+          {%- endfor %}
+        </ul>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="split" aria-labelledby="counts-h">
+  <div class="col col-rose" data-rv>
+    <p class="eyebrow">How it counts</p>
+    <h2 class="title" id="counts-h">A level of giving <em>all its own</em>.</h2>
+    <dl class="dl">
+      <div><dt>Its own level</dt><dd>Founding Hope Partners stands on its own, separate from the six funding lines.</dd></div>
+      <div><dt>Funding lines</dt><dd>A gift to a funding line, like sponsoring a bedroom, goes to that line and does not count toward a partner level. <a href="/#fund">See the six lines</a></dd></div>
+      <div><dt>In-kind gifts</dt><dd>Large in-kind gifts count toward a level. Call or email us and we will talk it through.</dd></div>
+    </dl>
+  </div>
+  <div class="col col-photo" data-open>
+    <img src="/assets/images/photos/support-day.webp" alt="Two armchairs with soft throws and a small table between them, by a sunlit window." width="1536" height="1024" loading="lazy" decoding="async" style="--pos:50% 55%">
+  </div>
+</section>
+
+{# The page version of the donor wall. Names come from partners.json; until the first one joins, it invites instead. #}
+{%- set named = 0 %}{% for lv in partners.levels %}{% set named = named + lv.partners.length %}{% endfor %}
+<section class="bd bd-sand" aria-labelledby="wall-h">
+  <div class="bd-in">
+    <div class="sec-center" data-rv>
+      <p class="eyebrow">Our Founding Hope Partners</p>
+      {% if named > 0 %}
+      <h2 class="title" id="wall-h">The first names <em>on the wall</em>.</h2>
+      {% else %}
+      <h2 class="title" id="wall-h">The first names <em>go here</em>.</h2>
+      <p class="lede">Our Founding Hope Partners will be listed on this page, by level. Yours could be the first name.</p>
+      {% endif %}
+    </div>
+    {% if named > 0 %}
+    <div class="wall" data-rv>
+      {%- for lv in partners.levels | reverse %}{% if lv.partners.length %}
+      <div class="wall-row wall-{{ lv.id }}">
+        <p class="wall-level">{{ lv.name }}s</p>
+        <ul>
+          {%- for p in lv.partners %}
+          <li>{% if p.logo %}<img src="{{ p.logo }}" alt="{{ p.name }}" loading="lazy" decoding="async">{% else %}{{ p.name }}{% endif %}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if site.donation_url %}
+<section class="bd bd-paper cl" aria-labelledby="close-h">
+  <div class="bd-in" data-rv>
+    <p class="eyebrow">Become a partner</p>
+    <h2 class="stmt" id="close-h">Be one of <em>the first</em>.</h2>
+    <p class="lede-xl">Give through our secure donation form, then email us how you would like your name or logo to appear.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="{{ site.donation_url }}{{ utm }}&amp;utm_medium=partner-close" target="_blank" rel="noopener">
+        Give now
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-outline" href="mailto:{{ site.email }}?subject=Founding%20Hope%20Partner">Email us</a>
+    </div>
+    <p class="note" style="margin-top:26px;">Questions? Call {{ site.phone }} or email {{ site.email }}. A registered 501(c)(3) nonprofit, EIN {{ site.ein }}. Contributions are tax deductible to the extent allowed by law.</p>
+  </div>
+</section>
+{% endif %}
