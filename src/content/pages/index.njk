@@ -105,59 +105,53 @@ meta_description: Oasis Women Center is opening a Christ-centered transitional h
 
 <!-- ============ 3 · FUND A LINE ============ -->
 <section class="fund" id="fund" aria-labelledby="fund-h">
-  <div class="fund-head">
-    <p class="eyebrow">Every line has a price</p>
-    <h2 id="fund-h" class="title">You do not give to a cause. <em>You fund a line.</em></h2>
-    <p class="lede">Pick the piece of the house you want to make real. Funded lines turn gold, so everyone can watch the drawing fill in.</p>
-  </div>
+  <div class="fund-in">
+    <div class="fund-head">
+      <p class="eyebrow">Every line has a price</p>
+      <h2 id="fund-h" class="title">You do not give to a cause. <em>You fund a line.</em></h2>
+      <p class="lede">Pick the piece of the house you want to make real.</p>
+      {%- if plan.lines_note %}<p class="fund-note">{{ plan.lines_note }}</p>{% endif %}
+    </div>
 
-  <div class="lines-wrap">
-  <span class="spine" aria-hidden="true"><i data-spine></i></span>
-  <ol class="lines">
-    {#- Each line: her title, her amount, her words, her suggested gifts, her note. The button goes to the line's own
-        Zeffy form when zeffy_url is set in plan.json, otherwise to the main donation form. A line with no price shows
-        no price at all: never print a placeholder. #}
-    {%- for ln in plan.lines %}
-    {%- set lnGive = ln.zeffy_url or give %}
-    <li class="ln{% if ln.funded %} is-funded{% endif %}" id="line-{{ ln.id }}" data-ln>
-      <div class="ln-draw{% if not ln.drawing %} ln-draw-card{% endif %}">
-        {{ sketch(ln) }}
-        <span class="hand ln-words">{{ ln.words }}</span>
-      </div>
-      <div class="ln-body">
-        <span class="ln-num">{{ ("0" ~ loop.index) if loop.index < 10 else loop.index }}</span>
-        <h3>{{ ln.title }}{% if ln.subtitle %} <span class="ln-sub">{{ ln.subtitle }}</span>{% endif %}</h3>
-        {%- if ln.funded %}
-        <p class="ln-amount is-funded">Funded. Thank you.</p>
-        {%- elif ln.price %}
-        <p class="ln-amount"><strong>{{ ln.price }}</strong>{% if ln.price_note %} <span>{{ ln.price_note }}</span>{% endif %}</p>
-        {%- endif %}
-        <p class="ln-copy">{{ ln.body }}</p>
-        {%- if ln.more and ln.more | length %}
-        <details class="ln-more">
-          <summary><span>{{ ln.more_label or "Read more" }}</span><i class="faq-mark" aria-hidden="true"></i></summary>
-          {%- for m in ln.more %}
-          <p class="ln-copy">{{ m }}</p>
-          {%- endfor %}
+    <ol class="rows">
+      {#- Order for the home page lives in plan.json "home_order" (the Ways to Give page keeps its own order).
+          The button goes to the line's own Zeffy form when zeffy_url is set, otherwise to the main form.
+          A line ticked Funded shows "Funded. Thank you." in gold and loses its button. #}
+      {%- for id in plan.home_order %}{% for ln in plan.lines %}{% if ln.id == id %}
+      {%- set lnGive = ln.zeffy_url or give %}
+      <li class="row{% if ln.funded %} is-funded{% endif %}" id="line-{{ ln.id }}">
+        <details class="row-d">
+          <summary class="row-s">
+            <span class="row-pic{% if not ln.drawing %} row-pic-card{% endif %}">{{ sketch(ln, true) }}</span>
+            <span class="row-txt">
+              <span class="row-name">{{ ln.title }}</span>
+              <span class="row-short">{{ ln.short }}</span>
+            </span>
+            <span class="row-price">{% if ln.funded %}Funded. Thank you.{% elif ln.price %}{{ ln.price }}{% endif %}</span>
+            <span class="row-more"><span class="row-more-l">Details</span><i class="faq-mark" aria-hidden="true"></i></span>
+          </summary>
+          <div class="row-body">
+            <div class="row-copy">
+              {%- if ln.subtitle %}<p class="row-sub">{{ ln.subtitle }}</p>{% endif %}
+              {%- if ln.price and ln.price_note %}<p class="row-pnote"><strong>{{ ln.price }}</strong> {{ ln.price_note }}</p>{% endif %}
+              <p>{{ ln.body }}</p>
+              {%- for m in ln.more %}<p>{{ m }}</p>{% endfor %}
+              {%- if not ln.funded and ln.levels and ln.levels | length %}
+              <p class="row-levels"><span class="row-levels-k">Suggested gifts</span> {% for lv in ln.levels %}<span class="row-lv">{{ lv }}</span>{% endfor %}</p>
+              {%- endif %}
+              {%- if ln.after_note %}<p class="row-fine">{{ ln.after_note }}</p>{% endif %}
+            </div>
+            {%- if ln.photo %}
+            <figure class="row-photo"><img src="{{ ln.photo }}" alt="{{ ln.photo_alt }}" width="1536" height="1024" loading="lazy" decoding="async"></figure>
+            {%- endif %}
+          </div>
         </details>
-        {%- endif %}
         {%- if not ln.funded %}
-        {%- if ln.levels and ln.levels | length %}
-        <p class="ln-levels"><span class="ln-levels-k">Suggested gifts</span> {% for lv in ln.levels %}<span class="ln-lv">{{ lv }}</span>{% endfor %}</p>
+        <a class="btn btn-gold row-btn" href="{{ lnGive }}?utm_source=site&amp;utm_medium=plan-line&amp;utm_campaign=the-plan&amp;utm_content={{ ln.id }}" target="_blank" rel="noopener" aria-label="Fund this line: {{ ln.title }}">Fund this line</a>
         {%- endif %}
-        <div class="ln-meta">
-          <a class="btn btn-gold btn-sm" href="{{ lnGive }}?utm_source=site&amp;utm_medium=plan-line&amp;utm_campaign=the-plan&amp;utm_content={{ ln.id }}" target="_blank" rel="noopener" aria-label="Fund this line: {{ ln.title }}">Fund this line</a>
-        </div>
-        {%- endif %}
-        {%- if ln.after_note %}<p class="ln-fine">{{ ln.after_note }}</p>{% endif %}
-        {%- if plan.lines_note %}<p class="ln-fine">{{ plan.lines_note }}</p>{% endif %}
-      </div>
-      <figure class="ln-photo">
-        <img src="{{ ln.photo }}" alt="{{ ln.photo_alt }}" width="1536" height="1024" loading="lazy" decoding="async">
-      </figure>
-    </li>
-    {%- endfor %}
-  </ol>
+      </li>
+      {%- endif %}{% endfor %}{% endfor %}
+    </ol>
   </div>
 </section>
 
