@@ -4,10 +4,11 @@ layout: layouts/plan.njk
 permalink: /
 meta_description: Oasis Women Center is opening a Christ-centered transitional home for women in recovery in Denton County, Texas. The house is planned line by line, and every gift draws it in.
 ---
-{# THE PLAN, concept F, de-cluttered 2026-12-07 (proposal, see REFERENCES.md).
-   One house, two ways at once: the drawing (where Oasis is today) and the home (what gifts make real).
-   Two giving labels only, everywhere on this page: "Fund a line" and "Give monthly" ("Fund this line" is a row's own action).
-   Prices are Keisha's or real quotes: never invent one. The discipleship program she volunteered with is never named. #}
+{# THE PLAN, concept F (Website/concepts/F-THE-PLAN-DIRECTION.md).
+   One house, two ways at once: the drawing (where Oasis is today) and the home
+   (what gifts make real). The gold line between them is the bridge. Copy below is
+   Keisha's own wherever it exists. Prices are blank until real quotes arrive:
+   never invent one. The discipleship program she volunteered with is never named (Keisha, 10/25 call). #}
 
 {% set give = site.donation_url %}
 {% from "partials/plan-sketch.njk" import sketch %}
@@ -47,8 +48,8 @@ meta_description: Oasis Women Center is opening a Christ-centered transitional h
       {%- endif %}{% endfor %}
     </ul>
     <div class="hero-ctas">
-      <a class="btn btn-ink" href="#fund">Fund a line</a>
-      <a class="btn btn-gold" href="{{ give }}?utm_source=site&amp;utm_medium=hero-monthly&amp;utm_campaign=the-plan" target="_blank" rel="noopener">Give monthly</a>
+      <a class="btn btn-ink" href="#fund">See the plan</a>
+      <a class="btn btn-gold" href="{{ give }}?utm_source=site&amp;utm_medium=hero&amp;utm_campaign=the-plan" target="_blank" rel="noopener">Give now</a>
     </div>
   </div>
 </section>
@@ -75,107 +76,139 @@ meta_description: Oasis Women Center is opening a Christ-centered transitional h
   </div>
 </section>
 
-<!-- ============ 2 · DRAWING TO DOORSTEP: one screen, one image, four steps along its foot ============ -->
-{# Was a 4-screen pinned scrub over 96 frames. Now one still (the frame where the drawing is halfway to the home),
-   loaded lazily, with the four phases as a numbered strip (construx-scroll-timeline.jpg). #}
-<section class="build" aria-labelledby="build-h">
-  <figure class="build-img">
-    <img src="/assets/images/plan/frames/1280/f040.webp" srcset="/assets/images/plan/frames/720/f040.webp 720w, /assets/images/plan/frames/1280/f040.webp 1280w" sizes="100vw" alt="The house halfway between the drawing and the home: a watercolor lawn in front of a real brick porch with two rocking chairs." width="1280" height="714" loading="lazy" decoding="async">
-  </figure>
-  <div class="build-head">
-    <p class="eyebrow">From drawing to doorstep</p>
-    <h2 id="build-h" class="title">Four steps from the plan to a home.</h2>
+<!-- ============ 2 · DRAWING TO DOORSTEP (the peak: pinned scrub) ============ -->
+<section class="build" data-build aria-labelledby="build-h">
+  <div class="build-pin">
+    <canvas class="build-canvas" data-build-canvas data-frames="96" aria-hidden="true"></canvas>
+    <img class="build-fallback" src="/assets/images/plan/house-home-1000.webp" alt="" aria-hidden="true" width="1000" height="558" loading="lazy" decoding="async">
+    <div class="build-head">
+      <p class="eyebrow">From drawing to doorstep</p>
+      <h2 id="build-h" class="title">Scroll, and watch the plan become a home.</h2>
+    </div>
+    <div class="build-card" aria-live="polite">
+      {%- for ph in plan.phases %}
+      <div class="phase{% if loop.first %} is-on{% endif %}" data-phase="{{ loop.index0 }}">
+        <span class="phase-num">{{ ph.num }}</span>
+        <h3>{{ ph.title }}</h3>
+        <p>{{ ph.body }}</p>
+        {% if ph.here %}<span class="here">We are here</span>{% endif %}
+      </div>
+      {%- endfor %}
+    </div>
+    <ol class="build-bar" aria-hidden="true">
+      {%- for ph in plan.phases %}
+      <li><span>{{ ph.num }}</span><i data-seg="{{ loop.index0 }}"></i></li>
+      {%- endfor %}
+    </ol>
   </div>
-  <ol class="build-steps">
-    {%- for ph in plan.phases %}
-    <li class="step{% if ph.here %} is-here{% endif %}">
-      <span class="step-num">{{ ph.num }}</span>
-      <h3>{{ ph.title }}</h3>
-      <p>{{ ph.body }}</p>
-      {% if ph.here %}<span class="here">We are here</span>{% endif %}
+</section>
+
+<!-- ============ 3 · FUND A LINE ============ -->
+<section class="fund" id="fund" aria-labelledby="fund-h">
+  <div class="fund-head">
+    <p class="eyebrow">Every line has a price</p>
+    <h2 id="fund-h" class="title">You do not give to a cause. <em>You fund a line.</em></h2>
+    <p class="lede">Pick the piece of the house you want to make real. Funded lines turn gold, so everyone can watch the drawing fill in.</p>
+  </div>
+
+  <div class="lines-wrap">
+  <span class="spine" aria-hidden="true"><i data-spine></i></span>
+  <ol class="lines">
+    {#- Each line: her title, her amount, her words, her suggested gifts, her note. The button goes to the line's own
+        Zeffy form when zeffy_url is set in plan.json, otherwise to the main donation form. A line with no price shows
+        no price at all: never print a placeholder. #}
+    {%- for ln in plan.lines %}
+    {%- set lnGive = ln.zeffy_url or give %}
+    <li class="ln{% if ln.funded %} is-funded{% endif %}" id="line-{{ ln.id }}" data-ln>
+      <div class="ln-draw{% if not ln.drawing %} ln-draw-card{% endif %}">
+        {{ sketch(ln) }}
+        <span class="hand ln-words">{{ ln.words }}</span>
+      </div>
+      <div class="ln-body">
+        <span class="ln-num">{{ ("0" ~ loop.index) if loop.index < 10 else loop.index }}</span>
+        <h3>{{ ln.title }}{% if ln.subtitle %} <span class="ln-sub">{{ ln.subtitle }}</span>{% endif %}</h3>
+        {%- if ln.funded %}
+        <p class="ln-amount is-funded">Funded. Thank you.</p>
+        {%- elif ln.price %}
+        <p class="ln-amount"><strong>{{ ln.price }}</strong>{% if ln.price_note %} <span>{{ ln.price_note }}</span>{% endif %}</p>
+        {%- endif %}
+        <p class="ln-copy">{{ ln.body }}</p>
+        {%- if ln.more and ln.more | length %}
+        <details class="ln-more">
+          <summary><span>{{ ln.more_label or "Read more" }}</span><i class="faq-mark" aria-hidden="true"></i></summary>
+          {%- for m in ln.more %}
+          <p class="ln-copy">{{ m }}</p>
+          {%- endfor %}
+        </details>
+        {%- endif %}
+        {%- if not ln.funded %}
+        {%- if ln.levels and ln.levels | length %}
+        <p class="ln-levels"><span class="ln-levels-k">Suggested gifts</span> {% for lv in ln.levels %}<span class="ln-lv">{{ lv }}</span>{% endfor %}</p>
+        {%- endif %}
+        <div class="ln-meta">
+          <a class="btn btn-gold btn-sm" href="{{ lnGive }}?utm_source=site&amp;utm_medium=plan-line&amp;utm_campaign=the-plan&amp;utm_content={{ ln.id }}" target="_blank" rel="noopener" aria-label="Fund this line: {{ ln.title }}">Fund this line</a>
+        </div>
+        {%- endif %}
+        {%- if ln.after_note %}<p class="ln-fine">{{ ln.after_note }}</p>{% endif %}
+        {%- if plan.lines_note %}<p class="ln-fine">{{ plan.lines_note }}</p>{% endif %}
+      </div>
+      <figure class="ln-photo">
+        <img src="{{ ln.photo }}" alt="{{ ln.photo_alt }}" width="1536" height="1024" loading="lazy" decoding="async">
+      </figure>
     </li>
     {%- endfor %}
   </ol>
-</section>
-
-<!-- ============ 3 · FUND A LINE: six rows, the detail folds open ============ -->
-<section class="fund" id="fund" aria-labelledby="fund-h">
-  <div class="fund-in">
-    <div class="fund-head">
-      <p class="eyebrow">Every line has a price</p>
-      <h2 id="fund-h" class="title">You do not give to a cause. You fund a line.</h2>
-      <p class="lede">Pick the piece of the house you want to make real.</p>
-      {%- if plan.lines_note %}<p class="fund-note">{{ plan.lines_note }}</p>{% endif %}
-    </div>
-
-    <ol class="rows">
-      {#- Order for the home page lives in plan.json "home_order" (the Ways to Give page keeps its own order).
-          The button goes to the line's own Zeffy form when zeffy_url is set, otherwise to the main form.
-          A line ticked Funded shows "Funded. Thank you." in gold and loses its button. #}
-      {%- for id in plan.home_order %}{% for ln in plan.lines %}{% if ln.id == id %}
-      {%- set lnGive = ln.zeffy_url or give %}
-      <li class="row{% if ln.funded %} is-funded{% endif %}" id="line-{{ ln.id }}">
-        <details class="row-d">
-          <summary class="row-s">
-            <span class="row-pic{% if not ln.drawing %} row-pic-card{% endif %}">{{ sketch(ln, true) }}</span>
-            <span class="row-txt">
-              <span class="row-name">{{ ln.title }}</span>
-              <span class="row-short">{{ ln.short }}</span>
-            </span>
-            <span class="row-price">{% if ln.funded %}Funded. Thank you.{% elif ln.price %}{{ ln.price }}{% endif %}</span>
-            <span class="row-more"><span class="row-more-l">Details</span><i class="faq-mark" aria-hidden="true"></i></span>
-          </summary>
-          <div class="row-body">
-            <div class="row-copy">
-              {%- if ln.subtitle %}<p class="row-sub">{{ ln.subtitle }}</p>{% endif %}
-              {%- if ln.price and ln.price_note %}<p class="row-pnote"><strong>{{ ln.price }}</strong> {{ ln.price_note }}</p>{% endif %}
-              <p>{{ ln.body }}</p>
-              {%- for m in ln.more %}<p>{{ m }}</p>{% endfor %}
-              {%- if not ln.funded and ln.levels and ln.levels | length %}
-              <p class="row-levels"><span class="row-levels-k">Suggested gifts</span> {% for lv in ln.levels %}<span class="row-lv">{{ lv }}</span>{% endfor %}</p>
-              {%- endif %}
-              {%- if ln.after_note %}<p class="row-fine">{{ ln.after_note }}</p>{% endif %}
-            </div>
-            {%- if ln.photo %}
-            <figure class="row-photo"><img src="{{ ln.photo }}" alt="{{ ln.photo_alt }}" width="1536" height="1024" loading="lazy" decoding="async"></figure>
-            {%- endif %}
-          </div>
-        </details>
-        {%- if not ln.funded %}
-        <a class="btn btn-gold row-btn" href="{{ lnGive }}?utm_source=site&amp;utm_medium=plan-line&amp;utm_campaign=the-plan&amp;utm_content={{ ln.id }}" target="_blank" rel="noopener" aria-label="Fund this line: {{ ln.title }}">Fund this line</a>
-        {%- endif %}
-      </li>
-      {%- endif %}{% endfor %}{% endfor %}
-    </ol>
   </div>
 </section>
 
-<!-- ============ 4 · MISSION, VISION, AND THE FOUR PILLARS: one compact block ============ -->
-{# Mission and vision are Keisha's own statements (her 10/30 email), shared with the About page through site.json.
+<!-- ============ 4 · FOUR PILLARS (rest) ============ -->
+<section class="pillars" aria-labelledby="pillars-h">
+  <div class="pillars-head">
+    <p class="eyebrow">How the program works</p>
+    <h2 id="pillars-h" class="title">Four pillars hold the bridge.</h2>
+    <p class="lede">Self sufficiency is not one problem. It is four. Solve three and a woman is still stuck.</p>
+  </div>
+  <div class="pillar-row">
+    <article class="pillar">
+      <figure><img src="/assets/images/photos/house-exterior-wide.webp" alt="A single story brick family home with a covered porch and a live oak in afternoon light." width="1536" height="1024" loading="lazy" decoding="async"></figure>
+      <span class="pillar-num">01</span>
+      <h3>Transitional Housing</h3>
+      <p>Safe, sober housing with case management, life skills coaching, and support groups, plus direct help finding work and permanent housing.</p>
+    </article>
+    <article class="pillar">
+      <figure><img src="/assets/images/photos/road-bus-stop.webp" alt="A bench and a bus stop sign on the sidewalk under a live oak, with a street of brick homes behind." width="1536" height="1024" loading="lazy" decoding="async"></figure>
+      <span class="pillar-num">02</span>
+      <h3>Transportation</h3>
+      <p>Bus passes, ride share vouchers, gas cards, and volunteer drivers, so work, court, treatment, and childcare stay reachable.</p>
+    </article>
+    <article class="pillar">
+      <figure><img src="/assets/images/photos/desk-budget-day.webp" alt="A household budget written by hand in an open notebook on a sunlit table." width="1536" height="1024" loading="lazy" decoding="async"></figure>
+      <span class="pillar-num">03</span>
+      <h3>Education</h3>
+      <p>Transforming mindsets, financial literacy, then job readiness, computer skills and tutoring, so she graduates with earning power and confidence.</p>
+    </article>
+    <article class="pillar">
+      <figure><img src="/assets/images/photos/support-day.webp" alt="Two armchairs turned toward each other beside a bright window." width="1536" height="1024" loading="lazy" decoding="async"></figure>
+      <span class="pillar-num">04</span>
+      <h3>Mental Health</h3>
+      <p>Dedicated peer support, strategic community referrals, and volunteer workshops on coping skills and relapse prevention, rooted in faith, compassion and excellence.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 4b · MISSION AND VISION (rest) ============ -->
+{# Keisha's own statements (her 10/30 email), shared with the About page through site.json.
    Google for Nonprofits asks for them to be stated plainly on the site. Do not paraphrase. #}
-<section class="mv" aria-labelledby="mv-h">
+<section class="mv" aria-label="Mission and vision">
   <div class="mv-in">
-    <h2 id="mv-h" class="sr-only">Mission, vision, and how the program works</h2>
-    <div class="mv-pair">
-      <div class="mv-row">
-        <h3 class="mv-label">Mission</h3>
-        <p class="mv-statement">{{ site.mission }}</p>
-      </div>
-      <div class="mv-row">
-        <h3 class="mv-label">Vision</h3>
-        <p class="mv-statement">{{ site.vision }}</p>
-      </div>
+    <div class="mv-row">
+      <h2 class="mv-label">Mission</h2>
+      <p class="mv-statement">{{ site.mission }}</p>
     </div>
-    <div class="pill-head">
-      <h3 class="mv-label">Four pillars hold the bridge</h3>
-      <p>Self sufficiency is not one problem. It is four.</p>
+    <div class="mv-row">
+      <h2 class="mv-label">Vision</h2>
+      <p class="mv-statement">{{ site.vision }}</p>
     </div>
-    <ol class="pill-row">
-      <li><span class="pill-num">01</span><h4>Transitional Housing</h4><p>Safe, sober housing with case management and life skills coaching.</p></li>
-      <li><span class="pill-num">02</span><h4>Transportation</h4><p>Bus passes, ride shares, gas cards, and volunteer drivers.</p></li>
-      <li><span class="pill-num">03</span><h4>Education</h4><p>Financial literacy, job readiness, computer skills, and tutoring.</p></li>
-      <li><span class="pill-num">04</span><h4>Mental Health</h4><p>Peer support, community referrals, and relapse prevention workshops.</p></li>
-    </ol>
   </div>
 </section>
 
@@ -196,7 +229,7 @@ meta_description: Oasis Women Center is opening a Christ-centered transitional h
   </figure>
 </section>
 
-<!-- ============ 6 · WHERE WE ARE (rest) ============ -->
+<!-- ============ 6 · WHERE WE ARE (rest; replaces the old progress bar) ============ -->
 <section class="split honest" aria-labelledby="honest-h">
   <div class="col col-paper">
     <p class="eyebrow">Where we are, honestly</p>
@@ -221,82 +254,114 @@ meta_description: Oasis Women Center is opening a Christ-centered transitional h
       <li>An hour a week teaching budgeting is the single volunteer role we are actively trying to fill.</li>
       <li>And if you work at a shelter, a treatment program, a hospital, or a church, the most valuable thing you can send us is a referral.</li>
     </ul>
-    <a class="text-link" href="/give/">More ways to help</a>
+    <a class="btn btn-outline" href="/give/">See all the ways to give</a>
   </div>
 </section>
 
-<!-- ============ 6a · QUESTIONS: three answers up front, the rest on /faq/ ============ -->
-{# Data lives in src/content/_data/faq.json. The three shown here are picked by id below. #}
-{%- set homeQs = ["who-is-the-house-for", "where-does-my-gift-go", "when-will-the-house-open"] %}
+<!-- ============ 6a · QUESTIONS (rest; five answers up front, the rest on /faq/) ============ -->
+{# Data lives in src/content/_data/faq.json. An item shows here when "home" is true and it is not "held". #}
 <section class="faqh" aria-labelledby="faqh-h">
   <div class="faqh-in">
     <div class="faqh-head">
       <p class="eyebrow">Questions people ask first</p>
-      <h2 id="faqh-h" class="title">The questions we hear first.</h2>
-      <p class="lede">Who the house is for, what a gift does, and when the doors open.</p>
+      <h2 id="faqh-h" class="title">The questions we <em>hear first.</em></h2>
+      <p class="lede">Who the house is for, where it will be, what a gift does, and when the doors open.</p>
       <a class="btn btn-outline" href="/faq/">Read every question</a>
     </div>
     <div class="faq-list" data-faq>
-      {%- for qid in homeQs %}{% for item in faq.items %}{% if item.id == qid and not item.held %}
+      {%- for item in faq.items %}{% if item.home and not item.held %}
       {% include "partials/faq-item.njk" %}
-      {%- endif %}{% endfor %}{% endfor %}
+      {%- endif %}{% endfor %}
     </div>
   </div>
 </section>
 
-<!-- ============ 6b · VOICES: both testimonial videos in one row ============ -->
-{# Data lives in src/content/_data/voices.json. Nothing renders unless approved is true: no testimonial goes live
-   without the person's OK. Quotes are the speaker's own words, unedited. Captions ship as a WebVTT track. #}
+<!-- ============ 6b · VOICES (rest; proof. Video testimonials, then written voices as they arrive) ============ -->
+{# Data lives in src/content/_data/voices.json. "videos" is a list; each is
+   { approved, label, name, org (optional), quote, emphasis, context, video, poster, captions, duration, width, height, ar }.
+   "written" is a list, each entry { approved, quote, name, role }. Nothing renders unless approved is true: no
+   testimonial goes live without the person's OK. Quotes are the speaker's own words, unedited. Captions ship as a
+   WebVTT track so they can be turned off and read by screen readers. Every second video flips sides. #}
 {%- set shown = [] %}
 {%- for v in voices.videos %}{% if v.approved %}{% set shown = (shown.push(v), shown) %}{% endif %}{% endfor %}
-{%- if shown | length %}
-<section class="voices" aria-labelledby="voices-h">
-  <div class="voices-in">
-    <p class="eyebrow eyebrow-light" id="voices-h">From the people who know her</p>
-    <div class="voices-row">
-      {%- for v in shown %}
-      <article class="voice">
-        <figure class="print">
-          <div class="print-frame">
-            <span class="print-tape" aria-hidden="true"></span>
-            <div class="print-media" data-voice{% if v.ar %} style="--ar: {{ v.ar }}"{% endif %}>
-              <video controls preload="none" playsinline poster="{{ v.poster }}" width="{{ v.width }}" height="{{ v.height }}" aria-label="{{ v.name }}{% if v.org %} of {{ v.org }}{% endif %} talks about Keisha Ortiz">
-                <source src="{{ v.video }}" type="video/mp4">
-                <track kind="captions" srclang="en" label="English" src="{{ v.captions }}" default>
-                Your browser does not play video. {{ v.name }}{% if v.org %} of {{ v.org }}{% endif %} says: {{ v.quote }}
-              </video>
-              <button type="button" class="print-play" hidden aria-label="Play video: {{ v.name }}{% if v.org %}, {{ v.org }}{% endif %}, {{ v.duration }}">
-                <span class="print-play-btn" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
-                <span class="print-play-lbl">{{ v.duration }}</span>
-              </button>
-            </div>
-            <figcaption class="print-cap hand">{{ v.name }}</figcaption>
+{%- set more = voices.written | selectattr('approved') %}
+{%- if shown | length or more | length %}
+<section class="voices" aria-label="Testimonials">
+  {%- for v in shown %}
+  <div class="split voice{% if loop.index0 is odd %} voice-flip{% endif %}">
+    <div class="col col-ink voice-stage">
+      <figure class="print">
+        <div class="print-frame">
+          <span class="print-tape" aria-hidden="true"></span>
+          <div class="print-media" data-voice{% if v.ar %} style="--ar: {{ v.ar }}"{% endif %}>
+            <video controls preload="none" playsinline poster="{{ v.poster }}" width="{{ v.width }}" height="{{ v.height }}" aria-label="{{ v.name }}{% if v.org %} of {{ v.org }}{% endif %} talks about Keisha Ortiz">
+              <source src="{{ v.video }}" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="{{ v.captions }}" default>
+              Your browser does not play video. {{ v.name }}{% if v.org %} of {{ v.org }}{% endif %} says: {{ v.quote }}
+            </video>
+            <button type="button" class="print-play" hidden aria-label="Play video: {{ v.name }}{% if v.org %}, {{ v.org }}{% endif %}, {{ v.duration }}">
+              <span class="print-play-btn" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+              <span class="print-play-lbl">Hear it from her &middot; {{ v.duration }}</span>
+            </button>
           </div>
-        </figure>
-        <div class="voice-text">
-          <p class="voice-label">{{ v.label }}</p>
-          <blockquote class="voice-quote"><p>&ldquo;{{ v.quote }}&rdquo;</p></blockquote>
-          <p class="voice-name">{{ v.name }}{% if v.org %} <span>{{ v.org }}</span>{% endif %}</p>
-          <p class="voice-context">{{ v.context }}</p>
+          <figcaption class="print-cap hand">{{ v.name }}</figcaption>
         </div>
-      </article>
-      {%- endfor %}
+      </figure>
+    </div>
+    <div class="col col-paper voice-text">
+      <p class="eyebrow">{{ v.label }}</p>
+      <blockquote class="voice-quote">
+        {%- set parts = v.quote.split(v.emphasis) if v.emphasis else [v.quote] %}
+        <p>&ldquo;{{ parts[0] }}{% if parts.length > 1 %}<em>{{ v.emphasis }}</em>{{ parts[1] }}{% endif %}&rdquo;</p>
+      </blockquote>
+      <p class="founder-name">{{ v.name }}{% if v.org %} <span>{{ v.org }}</span>{% endif %}</p>
+      <p class="voice-context">{{ v.context }}</p>
     </div>
   </div>
+  {%- endfor %}
+  {%- if more | length %}
+  <div class="voices-more">
+    <div class="voices-more-in">
+      <p class="eyebrow">More from the people who know her</p>
+      <div class="voices-grid">
+        {%- for w in more %}
+        <figure class="note">
+          <blockquote><p>&ldquo;{{ w.quote }}&rdquo;</p></blockquote>
+          <figcaption><strong>{{ w.name }}</strong>{% if w.role %}<span>{{ w.role }}</span>{% endif %}</figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+  {%- endif %}
 </section>
 {%- endif %}
 
-<!-- ============ 7 · THE CLOSE: one screen, no pin ============ -->
-<section class="close" aria-labelledby="close-h">
-  <img class="close-img" src="/assets/images/plan/house-close-2000.webp" srcset="/assets/images/plan/house-close-1000.webp 1000w, /assets/images/plan/house-close-2000.webp 2000w" sizes="100vw" alt="A tan brick home in bright morning light with two rocking chairs on the porch and flower beds along the front." width="2000" height="1116" loading="lazy" decoding="async">
-  <div class="close-scrim" aria-hidden="true"></div>
-  <div class="close-copy">
-    <p class="eyebrow eyebrow-light">The next line is yours</p>
-    <h2 id="close-h" class="display display-light">The drawing is unfinished. That is the point.</h2>
-    <div class="close-ctas">
-      <a class="btn btn-gold" href="#fund">Fund a line</a>
-      <a class="btn btn-glass" href="{{ give }}?utm_source=site&amp;utm_medium=close-monthly&amp;utm_campaign=the-plan" target="_blank" rel="noopener">Give monthly</a>
+<!-- ============ 7 · THE COLLAPSE (close) ============ -->
+<section class="collapse" data-collapse aria-labelledby="close-h">
+  <div class="collapse-pin">
+    <div class="collapse-paper">
+      <p class="hand collapse-hand">every line, drawn</p>
+      <div class="collapse-sheet" aria-hidden="true">
+        {%- for ln in plan.lines %}
+        <figure>{{ sketch(ln, true) }}<figcaption>{{ ln.words }}</figcaption></figure>
+        {%- endfor %}
+      </div>
     </div>
-    <p class="close-fine">{{ site.legal_status }}. Gifts are tax deductible. EIN {{ site.ein }}.</p>
+    <div class="collapse-home" data-collapse-home>
+      <img src="/assets/images/plan/house-close-2000.webp" srcset="/assets/images/plan/house-close-1000.webp 1000w, /assets/images/plan/house-close-2000.webp 2000w" sizes="100vw" alt="A tan brick home in bright morning light with two rocking chairs on the porch and flower beds along the front." width="2000" height="1116" loading="lazy" decoding="async">
+      <div class="collapse-scrim" aria-hidden="true"></div>
+    </div>
+    <div class="line line-close" data-collapse-line aria-hidden="true"></div>
+    <div class="collapse-copy">
+      <p class="eyebrow eyebrow-light">The next line is yours</p>
+      <h2 id="close-h" class="display display-light">The drawing is unfinished. <em>That is the point.</em></h2>
+      <div class="collapse-ctas">
+        <a class="btn btn-gold" href="{{ give }}?utm_source=site&amp;utm_medium=close&amp;utm_campaign=the-plan" target="_blank" rel="noopener">Fund the next line</a>
+        <a class="btn btn-glass" href="{{ give }}?utm_source=site&amp;utm_medium=close-monthly&amp;utm_campaign=the-plan" target="_blank" rel="noopener">Give monthly</a>
+        <a class="btn btn-glass" href="/contact/">Volunteer</a>
+      </div>
+      <p class="collapse-fine">{{ site.legal_status }}. Gifts are tax deductible. EIN {{ site.ein }}.</p>
+    </div>
   </div>
 </section>

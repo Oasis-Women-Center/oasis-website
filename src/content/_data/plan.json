@@ -35,7 +35,6 @@
       "id": "program",
       "words": "the program",
       "title": "Program Development & Infrastructure",
-      "short": "Needs assessments, policies, and measurable outcomes for the four pillars.",
       "subtitle": "",
       "price": "$12,500 to $15,000",
       "price_note": "An estimate. The final figure waits on a quote.",
@@ -75,7 +74,6 @@
       "id": "bedroom",
       "words": "a bedroom made ready",
       "title": "Sponsor a bedroom",
-      "short": "Furnishes one of four bedrooms: bed, dresser, bedding, and essentials.",
       "subtitle": "Give her a place to call her own",
       "price": "$1,500",
       "price_note": "Per bedroom. The home has four.",
@@ -105,7 +103,6 @@
       "id": "furnish",
       "words": "the kitchen table",
       "title": "Furnish the Oasis Home",
-      "short": "Shared living spaces, an equipped kitchen, and everyday essentials.",
       "subtitle": "Turn a House Into a Home",
       "price": "$15,000",
       "price_note": "The shared living spaces and the kitchen.",
@@ -136,7 +133,6 @@
       "id": "purchase",
       "words": "the right house",
       "title": "Purchase Preparation",
-      "short": "Inspections, appraisal, closing costs, and due diligence on the right house.",
       "subtitle": "",
       "price": "$15,000",
       "price_note": "",
@@ -156,15 +152,14 @@
       "card_title": "",
       "card_lines": [],
       "drawing_alt": "A pencil and watercolor drawing of a curbside mailbox with flowers at its base.",
-      "photo": "/assets/images/photos/house-exterior-wide.webp",
-      "photo_alt": "A single-story tan brick home with a covered porch, two rocking chairs, and a live oak in the afternoon sun.",
+      "photo": "/assets/images/photos/hero-home.webp",
+      "photo_alt": "A small sage-green house with a covered front porch, in early morning light.",
       "card_boxes": false
     },
     {
       "id": "transit",
       "words": "bus passes and gas cards",
       "title": "Transportation & Independence",
-      "short": "Bus passes, ride share vouchers, and gas cards for the first year.",
       "subtitle": "A ride to work",
       "price": "$2,500",
       "price_note": "For all eight residents, for the first year.",
@@ -192,7 +187,6 @@
       "id": "social-worker",
       "words": "a social worker",
       "title": "Social Worker",
-      "short": "A licensed social worker, 20 hours a week, for one year.",
       "subtitle": "Someone in Her Corner",
       "price": "$35,000",
       "price_note": "A part-time social worker, 20 hours a week, for one year.",
@@ -223,13 +217,5 @@
       "photo_alt": "Two mugs and a small vase on a wooden kitchen table by a window.",
       "card_boxes": false
     }
-  ],
-  "home_order": [
-    "bedroom",
-    "furnish",
-    "purchase",
-    "transit",
-    "social-worker",
-    "program"
   ]
 }
